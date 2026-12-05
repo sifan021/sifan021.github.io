@@ -1,0 +1,410 @@
+.about-page {
+  position: relative;
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.35), transparent 30%),
+    linear-gradient(160deg, #edc9c6 0%, #f5d8d2 45%, #e8bfc4 100%);
+}
+
+.about-terminal-bg {
+  z-index: 0;
+  opacity: 0.55;
+}
+
+/* 电脑左下角两团可展开的稿纸 */
+.about-paper {
+  position: absolute;
+  z-index: 3;
+  width: clamp(240px, 30vw, 420px);
+  bottom: 2%;
+  pointer-events: none;
+}
+
+.paper-left {
+  left: -40%;
+  transform: rotate(-8deg);
+}
+
+.paper-right {
+  left: auto;
+  right: -36%;
+  bottom: 12%;
+  transform: rotate(7deg);
+}
+
+.about-paper .paper-crumple {
+  width: 100%;
+  pointer-events: none;
+}
+
+.about-paper .paper-crumple-hit {
+  pointer-events: auto;
+}
+
+.about-computer {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 760px);
+  aspect-ratio: 1 / 1;
+}
+
+.about-computer > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(10px 16px 18px rgba(120, 70, 80, 0.4));
+  pointer-events: none;
+}
+
+.about-screen {
+  position: absolute;
+  left: 18%;
+  top: 21%;
+  width: 64%;
+  height: 47%;
+  padding: 1.4%;
+  display: flex;
+}
+
+.profile-window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-window .window-title-bar {
+  font-size: clamp(13px, 1.6vw, 18px);
+}
+
+.profile-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-title-left img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.profile-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #fdf2f1;
+}
+
+.profile-sidebar {
+  width: 35%;
+  padding: 3.5% 2%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, #f5e6ea, #edd9e2);
+  border-right: 2px solid #d6c3d5;
+}
+
+.avatar-box {
+  position: relative;
+  padding: 0;
+  border: 2px solid #b9aed7;
+  border-radius: 10px;
+  background: #e3dcee;
+  overflow: hidden;
+}
+
+.avatar-box img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.avatar-heart {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  width: 26px;
+  height: 26px;
+}
+
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  border: 1px solid #c9b9d6;
+  border-radius: 7px;
+  background: #f9f2f8;
+  color: #4a4560;
+  font-size: clamp(11px, 1.4vw, 16px);
+  text-align: left;
+  cursor: var(--cursor-hand-hover);
+  transition: transform 0.12s, background 0.15s;
+}
+
+.profile-menu-item:hover {
+  transform: translateX(2px);
+  background: #fff;
+}
+
+.profile-menu-item.active {
+  background: linear-gradient(180deg, #4d70b8, #334e91);
+  color: #fff;
+  border-color: #22336b;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.profile-menu-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.profile-menu-item.active svg {
+  filter: brightness(0) invert(1);
+}
+
+.profile-content {
+  flex: 1;
+  min-width: 0;
+  padding: 3% 4%;
+  overflow: auto;
+  background: linear-gradient(135deg, #fff5f4, #fbeaf0);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: #3d3a55;
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: bold;
+}
+
+.section-dot {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6fa8dc;
+  border: 2px solid #334e91;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+}
+
+.section-decor {
+  font-size: 17px;
+}
+
+.section-star {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+}
+
+.info-list {
+  margin: 0;
+}
+
+.info-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 9px;
+  font-size: clamp(12px, 1.6vw, 17px);
+  line-height: 1.55;
+}
+
+.info-row dt {
+  flex-shrink: 0;
+  color: #4a4560;
+  font-weight: bold;
+}
+
+.info-row dd {
+  margin: 0;
+  color: #2d2a45;
+  font-weight: bold;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-row img {
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+}
+
+.dashed-line {
+  border-top: 2px dashed #aebce0;
+  margin: 14px 0 12px;
+}
+
+.signature-label {
+  margin-bottom: 6px;
+  color: #4a4560;
+  font-size: clamp(12px, 1.6vw, 17px);
+  font-weight: bold;
+}
+
+.signature-text {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 2px solid #b9c8e8;
+  border-radius: 10px;
+  background: #fffaf8;
+  color: #3d3a55;
+  font-size: clamp(12px, 1.6vw, 18px);
+  font-weight: bold;
+}
+
+.signature-heart {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.big-signature {
+  position: relative;
+  padding: 18px 12px 26px;
+  border: 2px solid #e8b8c4;
+  border-radius: 12px;
+  background: #fff7f7;
+  text-align: center;
+  color: #334e91;
+  font-size: clamp(16px, 2.4vw, 28px);
+  line-height: 1.6;
+}
+
+.big-signature p {
+  margin: 0;
+}
+
+.big-heart {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  right: 16px;
+  bottom: 10px;
+}
+
+.tab-note {
+  margin: 12px 0 0;
+  color: #8a7f96;
+  font-size: clamp(11px, 1.3vw, 15px);
+}
+
+.hobby-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #3d3a55;
+  font-size: clamp(13px, 1.7vw, 19px);
+  font-weight: bold;
+}
+
+.hobby-list li {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #fff8f8;
+  border: 1px solid #ecd0d8;
+}
+
+.contact-list .pending {
+  color: #a8788c;
+  font-weight: normal;
+}
+
+@media (max-width: 900px) {
+  .about-page {
+    padding: 10px;
+  }
+
+  .about-paper {
+    position: absolute;
+    top: auto;
+    right: auto;
+    width: 40%;
+    bottom: 0;
+  }
+
+  .about-paper .paper-crumple {
+    height: 240px !important;
+  }
+
+  .paper-left {
+    left: -4%;
+  }
+
+  .paper-right {
+    left: auto;
+    right: -10%;
+    bottom: 12%;
+  }
+
+  .about-computer {
+    width: 130%;
+    max-width: none;
+  }
+
+  .about-screen {
+    left: 17.5%;
+    top: 20.5%;
+    width: 65%;
+    height: 48%;
+    padding: 1.2%;
+  }
+
+  .profile-sidebar {
+    padding: 3% 1.5%;
+    gap: 7px;
+  }
+
+  .profile-menu-item {
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .profile-menu-item svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .profile-content {
+    padding: 3% 3%;
+  }
+
+  .info-row {
+    margin-bottom: 5px;
+  }
+}

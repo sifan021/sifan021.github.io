@@ -1,0 +1,530 @@
+.newmedia-page {
+  position: relative;
+  min-height: calc(100vh - 90px);
+  padding: 26px 40px 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(245, 216, 210, 0.6), transparent 30%),
+    radial-gradient(circle at 88% 80%, rgba(217, 210, 236, 0.5), transparent 30%),
+    var(--cream);
+}
+
+.newmedia-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr);
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.strategy-side {
+  border: 3px solid #334e91;
+  border-radius: 12px;
+  background: #fffaf2;
+  box-shadow: 5px 5px 0 rgba(51, 78, 145, 0.28);
+  overflow: hidden;
+}
+
+.strategy-title {
+  padding: 12px 18px;
+  background: linear-gradient(90deg, #f4c4cf, #f5d8d2);
+  border-bottom: 3px solid #334e91;
+  color: #7a4055;
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: bold;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.strategy-platform {
+  padding: 8px 18px;
+  border-bottom: 2px dashed #d9c4d6;
+  background: #fff5f2;
+  color: #8a7f96;
+  font-size: clamp(11px, 1.25vw, 14px);
+}
+
+.strategy-platform strong {
+  color: #d97883;
+}
+
+.strategy-core {
+  padding: 10px 18px;
+  border-bottom: 2px dashed #d9c4d6;
+  background: #fff9fb;
+  color: #7a4055;
+  font-size: clamp(12px, 1.35vw, 15px);
+  line-height: 1.55;
+}
+
+.strategy-core strong {
+  color: #d97883;
+}
+
+.strategy-steps {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: steps-in 0.24s ease-out;
+}
+
+@keyframes steps-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.strategy-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-check {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #334e91;
+  border-radius: 6px;
+  background: #e7eef8;
+  color: #334e91;
+  font-size: 17px;
+}
+
+.strategy-step h3 {
+  margin: 0 0 3px;
+  color: #22336b;
+  font-size: clamp(15px, 1.7vw, 19px);
+}
+
+.step-no {
+  margin-right: 7px;
+  color: #d97883;
+  font-family: var(--pixel);
+  font-size: 12px;
+}
+
+.strategy-step p {
+  margin: 0;
+  color: #5f576d;
+  font-size: clamp(12px, 1.35vw, 15px);
+  line-height: 1.5;
+}
+
+/* ---------- 复古手机 ---------- */
+.phone-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.retro-phone {
+  position: relative;
+  width: min(340px, 86%);
+  height: 600px;
+  padding: 26px 17px 22px;
+  border-radius: 44px 44px 52px 52px;
+  background: linear-gradient(155deg, #fbe0e2 0%, #f1bfc9 55%, #e8adb9 100%);
+  border: 5px solid #334e91;
+  box-shadow: 10px 12px 0 rgba(51, 78, 145, 0.32), inset 3px 3px 0 rgba(255, 255, 255, 0.65);
+}
+
+.phone-speaker {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 7px;
+  border-radius: 5px;
+  background: #334e91;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  border: 3px solid #2c437f;
+  border-radius: 10px;
+  background: #fffaf2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-statusbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(238, 242, 250, 0.92);
+  border-bottom: 1px solid #d3dcec;
+  color: #334e91;
+  font-family: var(--pixel);
+  font-size: 8px;
+}
+
+/* 标题气泡：放在手机框外右上角，不占屏幕空间 */
+.post-bubble {
+  position: absolute;
+  right: -70px;
+  top: 22px;
+  z-index: 8;
+  width: 148px;
+  padding: 10px 12px;
+  border: 2px solid #334e91;
+  border-radius: 12px;
+  background: #fffaf2;
+  box-shadow: 4px 4px 0 rgba(51, 78, 145, 0.25);
+}
+
+.post-bubble::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 20px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 9px solid #334e91;
+}
+
+.post-bubble h3 {
+  margin: 0 0 6px;
+  color: #22336b;
+  font-size: 15px;
+}
+
+.post-bubble p {
+  margin: 0;
+  color: #6a6276;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.photo-carousel {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.photo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51, 78, 145, 0.3) transparent;
+  background: repeating-linear-gradient(45deg, #fdf7f4, #fdf7f4 7px, #f7edf0 7px, #f7edf0 14px);
+}
+
+.photo-stage::-webkit-scrollbar {
+  width: 3px;
+}
+
+.photo-stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.photo-stage::-webkit-scrollbar-thumb {
+  background: rgba(51, 78, 145, 0.3);
+  border-radius: 3px;
+}
+
+.photo-slide {
+  display: none;
+}
+
+.photo-slide.active {
+  display: block;
+}
+
+.photo-slide img {
+  width: 100%;
+  height: auto;
+  min-height: 496px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* 小红书截图完整放入屏幕，比例不足处留白边 */
+.photo-stage[data-platform='xhs'] .photo-slide {
+  height: 100%;
+}
+
+.photo-stage[data-platform='xhs'] .photo-slide img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center center;
+  background: #fff;
+}
+
+/* 抖音截图按宽度铺满，过长就跟微博一样直接下滑；不够高则留白边 */
+.photo-stage[data-platform='douyin'] .photo-slide {
+  min-height: 100%;
+  background: #fff;
+}
+
+.photo-stage[data-platform='douyin'] .photo-slide img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+  background: #fff;
+}
+
+.photo-stage[data-platform='xhs'] ~ .scroll-hint {
+  display: none;
+}
+
+.photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  color: #b28b9b;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.photo-empty small {
+  margin-top: 4px;
+  color: #c4a7b4;
+  font-family: var(--pixel);
+  font-size: 10px;
+}
+
+.photo-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #334e91;
+  border-radius: 8px;
+  background: rgba(255, 250, 242, 0.92);
+  color: #334e91;
+  font-size: 22px;
+  line-height: 1;
+  cursor: var(--cursor-hand-hover);
+  box-shadow: 2px 2px 0 rgba(51, 78, 145, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.14s, background 0.14s, color 0.14s, opacity 0.18s;
+}
+
+.photo-arrow:hover {
+  background: #d97883;
+  color: #fff;
+}
+
+.photo-arrow:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+/* 鼠标移入手机屏幕才显示换页键；触屏设备无 hover，保持常显 */
+.phone-screen:hover .photo-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .photo-arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.photo-arrow.prev {
+  left: 6px;
+}
+
+.photo-arrow.next {
+  right: 6px;
+}
+
+.photo-dots {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* 极小的下滑提示，不挡画面 */
+.scroll-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 46px;
+  z-index: 6;
+  width: 16px;
+  height: 22px;
+  border-radius: 8px;
+  background: rgba(255, 250, 242, 0.65);
+  color: #6d4b58;
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+  pointer-events: none;
+  animation: hintBob 1.6s ease-in-out infinite;
+}
+
+@keyframes hintBob {
+  0%, 100% { transform: translateY(0); opacity: 0.75; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
+.photo-dots span {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #b9a7c4;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.photo-dots span.active {
+  background: #d97883;
+  border-color: #d97883;
+}
+
+.phone-navbar {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  border-top: 2px solid #e5d9dd;
+  background: rgba(255, 250, 242, 0.94);
+  color: #7c98cd;
+  font-size: 17px;
+}
+
+.phone-home {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #334e91;
+  background: #fdf4e8;
+  cursor: var(--cursor-hand-hover);
+}
+
+.phone-home:active {
+  background: #f5d8d2;
+}
+
+.social-badge {
+  position: absolute;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #334e91;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 3px 4px 0 rgba(51, 78, 145, 0.3);
+}
+
+.badge-xhs {
+  left: -14px;
+  top: 12%;
+  background: #e05252;
+}
+
+.badge-douyin {
+  right: -10px;
+  top: 32%;
+  background: #3a3a48;
+  font-size: 28px;
+}
+
+.phone-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.phone-tab {
+  padding: 6px 12px;
+  border: 2px solid #334e91;
+  border-radius: 14px;
+  background: #fffaf2;
+  color: #334e91;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: var(--cursor-hand-hover);
+  transition: transform 0.12s;
+}
+
+.phone-tab:hover {
+  transform: translateY(-2px);
+}
+
+.phone-tab.active {
+  background: linear-gradient(180deg, #f6c9d2, #d97883);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .newmedia-page {
+    padding: 20px 16px 30px;
+  }
+
+  .newmedia-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .retro-phone {
+    height: 520px;
+  }
+
+  .post-bubble {
+    right: -6px;
+    top: -8px;
+    width: 132px;
+  }
+
+  .photo-slide img {
+    min-height: 416px;
+  }
+
+  .social-badge {
+    display: none;
+  }
+}
