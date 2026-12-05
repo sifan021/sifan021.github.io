@@ -149,6 +149,11 @@ try {
   const tabCount = await page.locator('.phone-tab').count()
   check('三个平台无B站', tabCount === 3, `count=${tabCount}`)
   check('微博5张照片位', (await page.locator('.photo-slide').count()) === 5)
+  await page.waitForFunction(
+    () => [...document.querySelectorAll('.photo-slide img')].every((i) => i.complete && i.naturalWidth > 0),
+    null,
+    { timeout: 15000 },
+  )
   const loadedPhotos = await page.locator('.photo-slide img').evaluateAll((imgs) => imgs.filter((i) => i.complete && i.naturalWidth > 0).length)
   check('微博照片已填入', loadedPhotos === 5, `loaded=${loadedPhotos}`)
   check('底部数据已移除', (await page.locator('.post-stats').count()) === 0)
