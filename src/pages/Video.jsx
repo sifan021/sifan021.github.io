@@ -21,7 +21,7 @@ const series = [
     cover: '/assets/video-variety-melody-cover.jpg',
     videos: [
       { title: '书包与工牌的Melody 预告片', duration: '01:16', cover: '/assets/video-variety-melody-cover.jpg', source: '/videos/variety-melody-trailer.mp4' },
-      { title: '书包与工牌的Melody 正片', duration: '10:08', cover: '/assets/video-variety-melody-cover.jpg', source: '/videos/variety-melody-full.mp4' },
+      { title: '书包与工牌的Melody 正片', duration: '10:08', cover: '/assets/video-variety-melody-cover.jpg', source: 'https://sifan021.github.io/videos/variety-melody-full.mp4' },
     ],
   },
   {
@@ -33,7 +33,7 @@ const series = [
     videos: [
       { title: '短视频 01', duration: '01:21', cover: '/assets/video-douyin-1.jpg', source: '/videos/douyin-1.mp4' },
       { title: '短视频 02', duration: '01:44', cover: '/assets/video-douyin-2.jpg', source: '/videos/douyin-2.mp4' },
-      { title: '短视频 03', duration: '05:37', cover: '/assets/video-douyin-3.jpg', source: '/videos/douyin-3.mp4' },
+      { title: '短视频 03', duration: '05:37', cover: '/assets/video-douyin-3.jpg', source: 'https://sifan021.github.io/videos/douyin-3.mp4' },
     ],
   },
   {

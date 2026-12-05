@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:cloudflare": "vite build && node scripts/strip-large-videos.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
