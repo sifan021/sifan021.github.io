@@ -295,7 +295,7 @@ export default function Guestbook() {
                     {soundOn ? '♪ 音效开' : '♪ 音效关'}
                   </button>
                   <button type="submit" className="type-submit" disabled={sending}>
-                    {sending ? '投递中…' : '↵ 投递留言'}
+                    {sending ? '提交中…' : '↵ 给予建议'}
                   </button>
                 </div>
               </form>
