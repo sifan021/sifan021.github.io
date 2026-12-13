@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { StarIcon, PixelHeart } from '../components/Icons.jsx'
+import { StarIcon } from '../components/Icons.jsx'
 import './Guestbook.css'
 
-// 留言存云端（Cloudflare D1 + Worker）。访客凭本机随机 visitorId 只能读自己的留言；
+// 留言存云端（Cloudflare D1 + Worker）。访客凭本机随机 visitorId 只能投递自己的留言；
 // 站长用密码登录后台可读全部。visitorId 与后台令牌只存浏览器，不写进代码。
 const API_BASE = 'https://sifan-guestbook-api.chaojunsheng.workers.dev'
 const VISITOR_KEY = 'chaosifan-visitor-id'
 const TOKEN_KEY = 'chaosifan-admin-token'
 const MAX_LEN = 500
-const NOTE_COLORS = ['pink', 'yellow', 'green', 'purple']
+
+const WELCOME_TEXT = '老师您好，非常感谢您浏览我的个人作品集主页。我希望您能为我提一些建议，在投递这份简历时，我一定非常渴望加入您的团队。我也希望我能持续进步到胜任这个职位，为公司贡献力量，也完成我自我的累积。'
 
 function getVisitorId() {
   try {
@@ -55,13 +56,56 @@ function formatTime(value) {
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
+// 打字机音效：用 Web Audio 合成短促机械敲击声，无外部音频文件。
+function useTypeSound() {
+  const ctxRef = useRef(null)
+  const lastRef = useRef(0)
+  return useCallback((forced = false) => {
+    try {
+      const now = performance.now()
+      if (!forced && now - lastRef.current < 28) return // 节流，避免连按爆音
+      lastRef.current = now
+      const AudioCtx = window.AudioContext || window.webkitAudioContext
+      if (!AudioCtx) return
+      if (!ctxRef.current) ctxRef.current = new AudioCtx()
+      const ctx = ctxRef.current
+      if (ctx.state === 'suspended') ctx.resume()
+      const t = ctx.currentTime
+      // 敲击主体：短促方波 + 快速衰减
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'square'
+      osc.frequency.setValueAtTime(150 + Math.random() * 70, t)
+      osc.frequency.exponentialRampToValueAtTime(60, t + 0.045)
+      gain.gain.setValueAtTime(0.16, t)
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(t)
+      osc.stop(t + 0.055)
+      // 一点"咔哒"高频噪声，更像机械键
+      const noise = ctx.createBufferSource()
+      const buf = ctx.createBuffer(1, 400, ctx.sampleRate)
+      const ch = buf.getChannelData(0)
+      for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length)
+      noise.buffer = buf
+      const ng = ctx.createGain()
+      ng.gain.setValueAtTime(0.05, t)
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.03)
+      noise.connect(ng)
+      ng.connect(ctx.destination)
+      noise.start(t)
+    } catch {
+      // 不支持音频时静默降级
+    }
+  }, [])
+}
+
 export default function Guestbook() {
   const [text, setText] = useState('')
-  const [messages, setMessages] = useState([])
   const [notice, setNotice] = useState('')
-  const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
-  const listRef = useRef(null)
+  const [soundOn, setSoundOn] = useState(true)
 
   const [adminOpen, setAdminOpen] = useState(false)
   const [adminPassword, setAdminPassword] = useState('')
@@ -70,30 +114,49 @@ export default function Guestbook() {
   const [adminNotice, setAdminNotice] = useState('')
   const [adminLoading, setAdminLoading] = useState(false)
 
-  const loadMine = useCallback(async () => {
-    try {
-      const data = await api(`/api/messages?visitorId=${encodeURIComponent(getVisitorId())}`)
-      setMessages(data.messages || [])
-    } catch (e) {
-      setNotice(e.message)
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  const playKey = useTypeSound()
+  const paperRef = useRef(null)
+  const sheetRef = useRef(null)
+  const feedTimerRef = useRef(null)
 
   useEffect(() => {
-    loadMine()
+    getVisitorId() // 进入页面即生成访客标识
     try {
       const saved = sessionStorage.getItem(TOKEN_KEY)
       if (saved) setAdminToken(saved)
     } catch { /* ignore */ }
-  }, [loadMine])
+  }, [])
+
+  const typeSound = useCallback(() => {
+    if (soundOn) playKey()
+  }, [soundOn, playKey])
+
+  const handleChange = (e) => {
+    setText(e.target.value)
+    setNotice('')
+    typeSound()
+    // 纸张轻微上移一下，模拟打字机卷纸
+    const sheet = sheetRef.current
+    if (sheet) {
+      sheet.classList.remove('paper-feed')
+      void sheet.offsetWidth
+      sheet.classList.add('paper-feed')
+    }
+    if (feedTimerRef.current) clearTimeout(feedTimerRef.current)
+    feedTimerRef.current = setTimeout(() => {
+      if (sheet) sheet.classList.remove('paper-feed')
+    }, 180)
+    // 内容自动滚到底部，模拟卷纸上移
+    requestAnimationFrame(() => {
+      if (paperRef.current) paperRef.current.scrollTop = paperRef.current.scrollHeight
+    })
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const value = text.trim()
     if (!value) {
-      setNotice('先写点什么再投递吧～')
+      setNotice('先在打字机上敲点什么再投递吧～')
       return
     }
     if (value.length > MAX_LEN) {
@@ -106,46 +169,13 @@ export default function Guestbook() {
         method: 'POST',
         body: JSON.stringify({ visitorId: getVisitorId(), content: value }),
       })
+      playKey(true)
       setText('')
-      await loadMine()
-      setNotice('投递成功！这条留言已存到云端，只有你自己能看到，站长会在后台读到。')
-      requestAnimationFrame(() => {
-        if (listRef.current) listRef.current.scrollTop = 0
-      })
+      setNotice('✉ 投递成功！这张纸条已送到站长的信箱，只有你能看到自己写过的内容。')
     } catch (e) {
       setNotice(e.message)
     } finally {
       setSending(false)
-    }
-  }
-
-  const handleDelete = async (id) => {
-    try {
-      await api(`/api/messages/${id}`, {
-        method: 'DELETE',
-        body: JSON.stringify({ visitorId: getVisitorId() }),
-      })
-      await loadMine()
-      setNotice('已撕掉这张留言条。')
-    } catch (e) {
-      setNotice(e.message)
-    }
-  }
-
-  const handleClear = async () => {
-    if (!messages.length) return
-    if (!window.confirm('确定删除你在这台设备上投递的全部留言吗？此操作不可撤销。')) return
-    try {
-      for (const m of messages) {
-        await api(`/api/messages/${m.id}`, {
-          method: 'DELETE',
-          body: JSON.stringify({ visitorId: getVisitorId() }),
-        })
-      }
-      await loadMine()
-      setNotice('你的留言已全部删除。')
-    } catch (e) {
-      setNotice(e.message)
     }
   }
 
@@ -212,7 +242,7 @@ export default function Guestbook() {
   }
 
   useEffect(() => {
-    if (adminOpen && adminToken && !adminMessages.length) loadAdminMessages(adminToken)
+    if (adminOpen && adminToken) loadAdminMessages(adminToken)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adminOpen])
 
@@ -226,106 +256,85 @@ export default function Guestbook() {
         <StarIcon className="star" color="#f6d979" />
       </div>
 
-      <div className="chalk-welcome" aria-label="给浏览者的话">
-        <div className="chalk-welcome-board">
-          <div className="chalk-tray" aria-hidden="true">
-            <span className="chalk-stick chalk-white" />
-            <span className="chalk-stick chalk-pink" />
-          </div>
-          <p className="chalk-welcome-text">
-            老师您好，非常感谢您浏览我的个人作品集主页。我希望您能为我提一些建议，在投递这份简历时，我一定非常渴望加入您的团队。我也希望我能持续进步到胜任这个职位，为公司贡献力量，也完成我自我的累积。
-          </p>
-          <div className="chalk-welcome-sign">— 晁思凡</div>
-        </div>
-      </div>
-
-      <div className="guestbook-layout">
-        <div className="mailbox-side">
-          <div className="retro-window mailbox-window">
-            <div className="window-title-bar">
-              <span>✉ 留言投递箱.exe</span>
-              <span className="mailbox-dots">▢ ▢ ✕</span>
+      <div className="typewriter-stage">
+        <div className="typewriter-machine">
+          {/* 卷出来的纸条 */}
+          <div className="paper-sheet" ref={sheetRef}>
+            <div className="paper-top-line">
+              <span>to my dear visitor , 2026</span>
+              <span>sifan's portfolio</span>
             </div>
-            <form className="mailbox-body" onSubmit={handleSubmit}>
-              <div className="chalk-board chalk-board-input">
-                <div className="mailbox-illustration" aria-hidden="true">
-                  <div className="mail-envelope">
-                    <div className="mail-flap" />
-                    <div className="mail-heart"><PixelHeart /></div>
-                  </div>
-                </div>
-                <label className="mailbox-label" htmlFor="guestbook-text">
-                  写下你想说的话：
-                </label>
+            <p className="paper-welcome">{WELCOME_TEXT}</p>
+            <div className="paper-divider" aria-hidden="true" />
+            <div className="paper-write-area" ref={paperRef}>
+              <form onSubmit={handleSubmit} className="paper-form">
+                <label className="paper-label" htmlFor="guestbook-text">your message :</label>
                 <textarea
                   id="guestbook-text"
-                  className="mailbox-textarea"
+                  className="paper-textarea"
                   value={text}
-                  onChange={(e) => { setText(e.target.value); setNotice('') }}
-                  placeholder="在这里用粉笔写下留言……"
+                  onChange={handleChange}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === 'Backspace' || e.key.length === 1) typeSound()
+                  }}
+                  placeholder="在这里敲下你的留言……"
                   maxLength={MAX_LEN}
                   rows={5}
+                  spellCheck={false}
                 />
-                <div className="mailbox-meta">
-                  <span className={remaining < 50 ? 'count-low' : ''}>还能写 {remaining} 字</span>
-                  <button type="submit" className="retro-btn mail-send-btn" disabled={sending}>
-                    {sending ? '投递中…' : '✦ 投递留言'}
+                <div className="paper-caret" aria-hidden="true" />
+                <div className="paper-meta">
+                  <span className="paper-count">{remaining} chars left</span>
+                  <button
+                    type="button"
+                    className="sound-toggle"
+                    onClick={() => setSoundOn((s) => !s)}
+                    aria-label={soundOn ? '关闭打字音效' : '开启打字音效'}
+                    title={soundOn ? '关闭打字音效' : '开启打字音效'}
+                  >
+                    {soundOn ? '♪ 音效开' : '♪ 音效关'}
+                  </button>
+                  <button type="submit" className="type-submit" disabled={sending}>
+                    {sending ? '投递中…' : '↵ 投递留言'}
                   </button>
                 </div>
-              </div>
-              {notice && <p className="mailbox-notice" role="status">{notice}</p>}
-            </form>
+              </form>
+            </div>
+            <div className="paper-bottom-line" aria-hidden="true">— the end —</div>
           </div>
 
+          {/* 打字机机身 */}
+          <div className="typewriter-body" aria-hidden="true">
+            <div className="typewriter-platen">
+              <span className="platen-knob left" />
+              <span className="platen-bar" />
+              <span className="platen-knob right" />
+            </div>
+            <div className="typewriter-panel">
+              <div className="typewriter-brand">SIFAN</div>
+              <div className="typewriter-badge">typewriter · 2026</div>
+            </div>
+            <div className="typewriter-keys">
+              {['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M'].map((k, i) => (
+                <span className="type-key" key={i}>{k}</span>
+              ))}
+            </div>
+            <div className="typewriter-spacebar" />
+          </div>
+        </div>
+
+        <div className="typewriter-side">
+          <p className="typewriter-caption">
+            ✎ 敲下想说的话，纸条会从打字机里缓缓卷出，并附上机械键盘的哒哒声。
+          </p>
+          {notice && <p className="typewriter-notice" role="status">{notice}</p>}
           <div className="guestbook-tip">
             <span className="tip-mark">※</span>
-            留言保存在云端，只有你自己能看到自己写的内容；访客之间互相看不到。清除浏览器数据后会换一个新的访客身份。
+            留言保存在云端，访客之间互相看不到彼此写的内容；只有你自己能读回自己的字迹，站长可在后台查看全部。
           </div>
           <button type="button" className="admin-entry" onClick={() => setAdminOpen(true)}>
             ♡ 站长后台
           </button>
-        </div>
-
-        <div className="wall-side">
-          <div className="wall-header">
-            <div className="wall-title">✎ 我的留言 <span>({messages.length})</span></div>
-            {messages.length > 0 && (
-              <button type="button" className="wall-clear" onClick={handleClear}>擦掉我的字迹</button>
-            )}
-          </div>
-          <div className="chalk-board message-wall" ref={listRef}>
-            {loading ? (
-              <div className="wall-empty"><p>正在读取留言…</p></div>
-            ) : messages.length === 0 ? (
-              <div className="wall-empty">
-                <div className="empty-icon">✉</div>
-                <p>这里还空着</p>
-                <span>写下第一条留言吧～只有你能看到</span>
-              </div>
-            ) : (
-              <div className="note-grid">
-                {messages.map((m, i) => (
-                  <article
-                    key={m.id}
-                    className={`sticky-note note-${NOTE_COLORS[i % NOTE_COLORS.length]}`}
-                  >
-                    <button
-                      type="button"
-                      className="note-remove"
-                      onClick={() => handleDelete(m.id)}
-                      aria-label="删除这条留言"
-                      title="撕掉这张留言条"
-                    >
-                      ×
-                    </button>
-                    <div className="note-index">NO.{String(messages.length - i).padStart(2, '0')}</div>
-                    <p className="note-text">{m.content}</p>
-                    <time className="note-time">{formatTime(m.createdAt)}</time>
-                  </article>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
