@@ -259,26 +259,48 @@ try {
   await page.locator('.project-modal .win-close').click()
   check('项目弹窗关闭', (await page.locator('.project-modal').count()) === 0)
 
-  // 留言板：导航、投递、本机暂存、删除、清空
+  // 留言板：导航、云端投递、访客隔离、后台入口、删除
   await page.locator('.nav-item[href="/guestbook"]').click()
   check('导航Guestbook', page.url().endsWith('/guestbook'))
   await page.locator('.guestbook-page').waitFor()
+  await page.waitForFunction(() => !document.body.innerText.includes('正在读取留言'))
   check('留言板投递箱存在', (await page.locator('.mailbox-window').count()) === 1)
-  check('留言板本机提示存在', (await page.locator('.guestbook-tip').count()) === 1)
+  check('留言板云端提示存在', (await page.locator('.guestbook-tip').count()) === 1)
   check('留言板空状态', (await page.locator('.wall-empty').count()) === 1)
+  check('站长后台入口存在', (await page.locator('.admin-entry').count()) === 1)
+  const visitorId = await page.evaluate(() => localStorage.getItem('chaosifan-visitor-id'))
+  check('访客标识已生成', !!visitorId && /^[A-Za-z0-9_-]{8,64}$/.test(visitorId))
   await page.locator('#guestbook-text').fill('这是一条自动化测试留言')
   await page.locator('.mail-send-btn').click()
-  await page.locator('.sticky-note').first().waitFor()
+  await page.locator('.sticky-note').first().waitFor({ timeout: 15000 })
   check('留言投递后有留言条', (await page.locator('.sticky-note').count()) === 1)
   check('留言内容正确', (await page.locator('.note-text').first().innerText()) === '这是一条自动化测试留言')
-  check('留言写入localStorage', await page.evaluate(() => {
-    const rows = JSON.parse(localStorage.getItem('chaosifan-guestbook') || '[]')
-    return rows.length === 1 && rows[0].text === '这是一条自动化测试留言'
-  }))
+  // 云端隔离：本访客能读到，其他访客标识读不到
+  const isolation = await page.evaluate(async (vid) => {
+    const base = 'https://sifan-guestbook-api.chaojunsheng.workers.dev'
+    const mine = await (await fetch(`${base}/api/messages?visitorId=${vid}`)).json()
+    const other = await (await fetch(`${base}/api/messages?visitorId=visitorOther9999`)).json()
+    return {
+      mineHas: (mine.messages || []).some((m) => m.content === '这是一条自动化测试留言'),
+      otherEmpty: (other.messages || []).length === 0,
+    }
+  }, visitorId)
+  check('云端：本人可读到留言', isolation.mineHas)
+  check('云端：其他访客看不到留言', isolation.otherEmpty)
   await page.reload({ waitUntil: 'networkidle' })
+  await page.locator('.sticky-note').first().waitFor({ timeout: 15000 })
   check('刷新后留言仍在', (await page.locator('.sticky-note').count()) === 1)
   await page.locator('.note-remove').first().click()
+  await page.locator('.wall-empty').waitFor({ timeout: 15000 })
   check('删除留言后为空状态', (await page.locator('.wall-empty').count()) === 1)
+  // 后台：错误密码被拒（正确密码只存 Cloudflare secret，不写进代码）
+  await page.locator('.admin-entry').click()
+  await page.locator('.admin-panel').waitFor()
+  await page.locator('.admin-input').fill('wrong-password')
+  await page.locator('.admin-login-btn').click()
+  await page.waitForFunction(() => document.body.innerText.includes('密码错误'))
+  check('后台错误密码被拒绝', (await page.locator('.admin-input').count()) === 1)
+  await page.locator('.admin-panel .win-btn').click()
 
   // 窗口按钮
   await page.locator('.title-bar-buttons .win-btn').first().click()

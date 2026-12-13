@@ -159,6 +159,165 @@
   margin-right: 4px;
 }
 
+.admin-entry {
+  align-self: flex-start;
+  padding: 7px 13px;
+  background: #fff8f4;
+  border: 2px solid rgba(51, 78, 145, 0.6);
+  border-radius: 7px;
+  color: #334e91;
+  font-family: var(--round);
+  font-size: 12px;
+  font-weight: bold;
+  cursor: var(--cursor-hand-hover);
+}
+
+.admin-entry:hover {
+  background: #eef3fd;
+}
+
+/* ---------- 站长后台（portal 到 body） ---------- */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(24, 30, 58, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.admin-panel {
+  width: min(560px, 100%);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border: 3px solid #334e91;
+  border-radius: 10px;
+  box-shadow: 7px 7px 0 rgba(20, 30, 70, 0.45);
+  overflow: hidden;
+}
+
+.admin-panel .window-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-panel .win-btn {
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+}
+
+.admin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-hint {
+  margin: 0;
+  color: #6f6780;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fffdf8;
+  border: 2px solid #334e91;
+  border-radius: 7px;
+  color: var(--ink);
+  font-family: var(--round);
+  font-size: 15px;
+}
+
+.admin-login-btn {
+  align-self: flex-end;
+}
+
+.admin-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #22336b;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.admin-logout {
+  padding: 4px 10px;
+  background: #fff8f4;
+  border: 2px solid #d97883;
+  border-radius: 6px;
+  color: #b45662;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: var(--cursor-hand-hover);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.admin-row {
+  position: relative;
+  padding: 12px 12px 28px;
+  background: #fffdf8;
+  border: 2px solid rgba(51, 78, 145, 0.45);
+  border-radius: 7px;
+}
+
+.admin-row-text {
+  color: #3a3550;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.admin-row-meta {
+  margin-top: 6px;
+  color: #998ea2;
+  font-size: 11px;
+}
+
+.admin-del {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 3px 9px;
+  background: #fff0f1;
+  border: 2px solid #d97883;
+  border-radius: 6px;
+  color: #b45662;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: var(--cursor-hand-hover);
+}
+
+.admin-notice {
+  margin: 0;
+  padding: 10px 20px 14px;
+  color: #7a4055;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 /* ---------- 留言墙 ---------- */
 .wall-side {
   min-width: 0;

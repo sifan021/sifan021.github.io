@@ -1,0 +1,8 @@
+name = "sifan-guestbook-api"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sifan-guestbook"
+database_id = "b1df8c48-ac48-4ed1-89d7-f9de20ea4d3e"
