@@ -325,7 +325,7 @@ export default function Guestbook() {
 
         <div className="typewriter-side">
           <p className="typewriter-caption">
-            ✎ 敲下想说的话，纸条会从打字机里缓缓卷出，并附上机械键盘的哒哒声。
+            谢谢老师
           </p>
           {notice && <p className="typewriter-notice" role="status">{notice}</p>}
           <div className="guestbook-tip">
