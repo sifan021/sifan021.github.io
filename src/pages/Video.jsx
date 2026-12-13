@@ -41,11 +41,12 @@ const series = [
     title: '混剪',
     en: 'Edit',
     cover: '/assets/video-edit-2.jpg',
+    grid: true,
     videos: [
-      { title: '混剪 02', duration: '05:00', cover: '/assets/video-edit-2.jpg', source: '/videos/edit-2.mp4' },
-      { title: '混剪 03', duration: '01:59', cover: '/assets/video-edit-3.jpg', source: '/videos/edit-3.mp4' },
-      { title: '混剪 04', duration: '00:45', cover: '/assets/video-edit-4.jpg', source: '/videos/edit-4.mp4' },
-      { title: '混剪 05', duration: '00:44', cover: '/assets/video-edit-5.jpg', source: '/videos/edit-5.mp4' },
+      { title: '混剪 01', duration: '05:00', cover: '/assets/video-edit-2.jpg', source: '/videos/edit-2.mp4' },
+      { title: '混剪 02', duration: '01:59', cover: '/assets/video-edit-3.jpg', source: '/videos/edit-3.mp4' },
+      { title: '混剪 03', duration: '00:45', cover: '/assets/video-edit-4.jpg', source: '/videos/edit-4.mp4' },
+      { title: '混剪 04', duration: '00:44', cover: '/assets/video-edit-5.jpg', source: '/videos/edit-5.mp4' },
     ],
   },
 ]
@@ -231,7 +232,7 @@ export default function Video() {
               <span className="series-vhs" aria-hidden="true">📼</span>
             </div>
 
-            <div className="series-videos">
+            <div className={`series-videos ${group.grid ? 'grid-2x2' : ''}`}>
               {group.videos.map((video) => (
                 <button key={video.title} className={`video-card ${group.portrait ? 'portrait' : ''}`} onClick={() => setActive({ ...video, portrait: !!group.portrait })}>
                   <div className="video-cover">
