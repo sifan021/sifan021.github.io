@@ -122,7 +122,7 @@ function ContactInfo() {
       <dl className="info-list contact-list">
         <div className="info-row">
           <dt>邮箱：</dt>
-          <dd>13598823547@139.com</dd>
+          <dd>1161097337@qq.com</dd>
         </div>
         <div className="info-row">
           <dt>电话：</dt>
