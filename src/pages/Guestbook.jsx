@@ -10,7 +10,7 @@ const VISITOR_KEY = 'chaosifan-visitor-id'
 const TOKEN_KEY = 'chaosifan-admin-token'
 const MAX_LEN = 500
 
-const WELCOME_TEXT = '老师您好，非常感谢您浏览我的个人作品集主页。在投递这份简历时，我一定非常渴望加入您的团队。我也希望我能持续进步到胜任这个职位，为公司贡献力量，也完成我自我的累积。我希望您能为我提一些建议。'
+const WELCOME_TEXT = '老师您好，非常感谢您浏览我的个人作品集主页。在投递这份简历时，我一定非常渴望加入您的团队。我也希望我能持续进步到胜任这个职位，为公司贡献力量，也完成我自我的累积。希望您能为我提一些建议。'
 
 function getVisitorId() {
   try {
