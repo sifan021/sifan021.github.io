@@ -226,6 +226,19 @@ export default function Guestbook() {
         <StarIcon className="star" color="#f6d979" />
       </div>
 
+      <div className="chalk-welcome" aria-label="给浏览者的话">
+        <div className="chalk-welcome-board">
+          <div className="chalk-tray" aria-hidden="true">
+            <span className="chalk-stick chalk-white" />
+            <span className="chalk-stick chalk-pink" />
+          </div>
+          <p className="chalk-welcome-text">
+            老师您好，非常感谢您浏览我的个人作品集主页。我希望您能为我提一些建议，在投递这份简历时，我一定非常渴望加入您的团队。我也希望我能持续进步到胜任这个职位，为公司贡献力量，也完成我自我的累积。
+          </p>
+          <div className="chalk-welcome-sign">— 晁思凡</div>
+        </div>
+      </div>
+
       <div className="guestbook-layout">
         <div className="mailbox-side">
           <div className="retro-window mailbox-window">
@@ -234,29 +247,31 @@ export default function Guestbook() {
               <span className="mailbox-dots">▢ ▢ ✕</span>
             </div>
             <form className="mailbox-body" onSubmit={handleSubmit}>
-              <div className="mailbox-illustration" aria-hidden="true">
-                <div className="mail-envelope">
-                  <div className="mail-flap" />
-                  <div className="mail-heart"><PixelHeart /></div>
+              <div className="chalk-board chalk-board-input">
+                <div className="mailbox-illustration" aria-hidden="true">
+                  <div className="mail-envelope">
+                    <div className="mail-flap" />
+                    <div className="mail-heart"><PixelHeart /></div>
+                  </div>
                 </div>
-              </div>
-              <label className="mailbox-label" htmlFor="guestbook-text">
-                写下你想说的话：
-              </label>
-              <textarea
-                id="guestbook-text"
-                className="mailbox-textarea"
-                value={text}
-                onChange={(e) => { setText(e.target.value); setNotice('') }}
-                placeholder="在这里留言……"
-                maxLength={MAX_LEN}
-                rows={5}
-              />
-              <div className="mailbox-meta">
-                <span className={remaining < 50 ? 'count-low' : ''}>还能写 {remaining} 字</span>
-                <button type="submit" className="retro-btn mail-send-btn" disabled={sending}>
-                  {sending ? '投递中…' : '✦ 投递留言'}
-                </button>
+                <label className="mailbox-label" htmlFor="guestbook-text">
+                  写下你想说的话：
+                </label>
+                <textarea
+                  id="guestbook-text"
+                  className="mailbox-textarea"
+                  value={text}
+                  onChange={(e) => { setText(e.target.value); setNotice('') }}
+                  placeholder="在这里用粉笔写下留言……"
+                  maxLength={MAX_LEN}
+                  rows={5}
+                />
+                <div className="mailbox-meta">
+                  <span className={remaining < 50 ? 'count-low' : ''}>还能写 {remaining} 字</span>
+                  <button type="submit" className="retro-btn mail-send-btn" disabled={sending}>
+                    {sending ? '投递中…' : '✦ 投递留言'}
+                  </button>
+                </div>
               </div>
               {notice && <p className="mailbox-notice" role="status">{notice}</p>}
             </form>
@@ -273,12 +288,12 @@ export default function Guestbook() {
 
         <div className="wall-side">
           <div className="wall-header">
-            <div className="wall-title">♡ 我的留言 <span>({messages.length})</span></div>
+            <div className="wall-title">✎ 我的留言 <span>({messages.length})</span></div>
             {messages.length > 0 && (
-              <button type="button" className="wall-clear" onClick={handleClear}>删除我的留言</button>
+              <button type="button" className="wall-clear" onClick={handleClear}>擦掉我的字迹</button>
             )}
           </div>
-          <div className="message-wall" ref={listRef}>
+          <div className="chalk-board message-wall" ref={listRef}>
             {loading ? (
               <div className="wall-empty"><p>正在读取留言…</p></div>
             ) : messages.length === 0 ? (
