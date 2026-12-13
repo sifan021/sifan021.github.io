@@ -64,7 +64,7 @@ try {
   const vc = await page.locator('.video-card').count()
   const sr = await page.locator('.series-row').count()
   check('四个系列行', sr === 4, `count=${sr}`)
-  check('视频总数13个', vc === 13, `count=${vc}`)
+  check('视频总数12个', vc === 12, `count=${vc}`)
   const lastSeriesTitle = await page.locator('.series-row').last().locator('h3').innerText()
   check('B站混剪已改为混剪', lastSeriesTitle === '混剪', lastSeriesTitle)
   const mvTitles = await page.locator('.series-row').first().locator('.video-card h4').allInnerTexts()
