@@ -97,7 +97,7 @@ try {
   await page.locator('.video-modal .win-close').click()
   await page.locator('.video-card').nth(8).click()
   const editSrc = await page.locator('.video-modal video').getAttribute('src')
-  check('混剪播放真实视频', !!editSrc && editSrc.includes('edit-1.mp4'), editSrc || '')
+  check('混剪播放真实视频', !!editSrc && editSrc.includes('edit-2.mp4'), editSrc || '')
   await page.locator('.video-modal .win-close').click()
 
   // 导航 Music + 播放控制

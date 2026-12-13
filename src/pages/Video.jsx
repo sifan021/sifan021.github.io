@@ -42,7 +42,6 @@ const series = [
     en: 'Edit',
     cover: '/assets/video-edit-2.jpg',
     videos: [
-      { title: '混剪 01', duration: '03:24', cover: '/assets/video-edit-1.jpg', source: '/videos/edit-1.mp4' },
       { title: '混剪 02', duration: '05:00', cover: '/assets/video-edit-2.jpg', source: '/videos/edit-2.mp4' },
       { title: '混剪 03', duration: '01:59', cover: '/assets/video-edit-3.jpg', source: '/videos/edit-3.mp4' },
       { title: '混剪 04', duration: '00:45', cover: '/assets/video-edit-4.jpg', source: '/videos/edit-4.mp4' },
