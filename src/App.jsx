@@ -8,6 +8,7 @@ import Video from './pages/Video.jsx'
 import Music from './pages/Music.jsx'
 import NewMedia from './pages/NewMedia.jsx'
 import PersonalProjects from './pages/PersonalProjects.jsx'
+import Guestbook from './pages/Guestbook.jsx'
 
 export default function App() {
   const location = useLocation()
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="/music" element={<Music />} />
           <Route path="/new-media" element={<NewMedia />} />
           <Route path="/projects" element={<PersonalProjects />} />
+          <Route path="/guestbook" element={<Guestbook />} />
         </Routes>
       </main>
       {aboutMounted && (

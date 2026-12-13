@@ -8,6 +8,7 @@ const links = [
   { to: '/music', label: 'Music' },
   { to: '/new-media', label: 'New Media' },
   { to: '/projects', label: 'Personal Projects' },
+  { to: '/guestbook', label: 'Guestbook' },
 ]
 
 export default function NavBar() {

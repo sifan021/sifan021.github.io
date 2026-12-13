@@ -259,6 +259,27 @@ try {
   await page.locator('.project-modal .win-close').click()
   check('项目弹窗关闭', (await page.locator('.project-modal').count()) === 0)
 
+  // 留言板：导航、投递、本机暂存、删除、清空
+  await page.locator('.nav-item[href="/guestbook"]').click()
+  check('导航Guestbook', page.url().endsWith('/guestbook'))
+  await page.locator('.guestbook-page').waitFor()
+  check('留言板投递箱存在', (await page.locator('.mailbox-window').count()) === 1)
+  check('留言板本机提示存在', (await page.locator('.guestbook-tip').count()) === 1)
+  check('留言板空状态', (await page.locator('.wall-empty').count()) === 1)
+  await page.locator('#guestbook-text').fill('这是一条自动化测试留言')
+  await page.locator('.mail-send-btn').click()
+  await page.locator('.sticky-note').first().waitFor()
+  check('留言投递后有留言条', (await page.locator('.sticky-note').count()) === 1)
+  check('留言内容正确', (await page.locator('.note-text').first().innerText()) === '这是一条自动化测试留言')
+  check('留言写入localStorage', await page.evaluate(() => {
+    const rows = JSON.parse(localStorage.getItem('chaosifan-guestbook') || '[]')
+    return rows.length === 1 && rows[0].text === '这是一条自动化测试留言'
+  }))
+  await page.reload({ waitUntil: 'networkidle' })
+  check('刷新后留言仍在', (await page.locator('.sticky-note').count()) === 1)
+  await page.locator('.note-remove').first().click()
+  check('删除留言后为空状态', (await page.locator('.wall-empty').count()) === 1)
+
   // 窗口按钮
   await page.locator('.title-bar-buttons .win-btn').first().click()
   check('最小化按钮', (await page.getByRole('button', { name: '恢复窗口' }).count()) === 1)
