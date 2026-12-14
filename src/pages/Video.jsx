@@ -20,8 +20,8 @@ const series = [
     en: 'Music Variety Show',
     cover: '/assets/video-variety-melody-cover.jpg',
     videos: [
-      { title: '书包与工牌的Melody 预告片', duration: '01:16', cover: '/assets/video-variety-melody-cover.jpg', source: '/videos/variety-melody-trailer.mp4' },
-      { title: '书包与工牌的Melody 正片', duration: '10:08', cover: '/assets/video-variety-melody-cover.jpg', source: 'https://sifan021.github.io/videos/variety-melody-full.mp4' },
+      { title: '书包与工牌的Melody 预告片', duration: '01:12', cover: '/assets/video-variety-melody-cover.jpg', source: '/videos/variety-melody-trailer.mp4' },
+      { title: '书包与工牌的Melody 正片', duration: '09:42', cover: '/assets/video-variety-melody-cover.jpg', source: 'https://sifan021.github.io/videos/variety-melody-full.mp4' },
     ],
   },
   {
